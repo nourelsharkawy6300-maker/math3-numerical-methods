@@ -1,8 +1,4 @@
-# algorithm.py
-# This file contains the calculations for Linear Regression.
-
 def linear_regression(x_values, y_values):
-    # Make sure X and Y have the same number of values
     if len(x_values) != len(y_values):
         raise ValueError("The number of X values must equal the number of Y values.")
 
@@ -21,10 +17,8 @@ def linear_regression(x_values, y_values):
     if denominator == 0:
         raise ValueError("Cannot calculate the line because all X values are equal.")
 
-    # Slope (a1)
     a1 = (n * sum_xy - sum_x * sum_y) / denominator
 
-    # Intercept (a0)
     x_mean = sum_x / n
     y_mean = sum_y / n
     a0 = y_mean - (a1 * x_mean)

@@ -1,7 +1,7 @@
 def bisection(f, xl, xu, tolerance, max_iter=100):
     fl = f(xl)
     fu = f(xu)
-    if fl * fu > 0:           # fl & fu must have different signs
+    if fl * fu > 0:
         raise ValueError("NO root in this interval")
 
     iteration = 1

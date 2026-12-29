@@ -17,7 +17,6 @@ st.set_page_config(
 )
 
 
-# ---------- Plotting Helpers ----------
 def plot_root_finding(f_num, root, ref_points, title):
     all_x = [p for p in ref_points if np.isfinite(p)] + ([root] if np.isfinite(root) else [])
     x_min, x_max = min(all_x), max(all_x)
@@ -92,7 +91,6 @@ def plot_regression(x_pts, y_pts, a0, a1, predict_x=None, predict_y=None):
     return fig
 
 
-# ---------- Display Helpers (GUI-only) ----------
 def build_lagrange_table(x_pts, y_pts, target_x):
     n = len(x_pts)
     rows = []
@@ -114,7 +112,6 @@ def coeffs_to_latex(coeffs):
     return sp.latex(expr)
 
 
-# ---------- Example Loaders ----------
 def init_defaults():
     defaults = {
         "bis_func": "x**3 - x - 2", "bis_xl": 1.0, "bis_xu": 2.0, "bis_tol": 0.005, "bis_iter": 50,
@@ -142,7 +139,6 @@ def load_example(method_key):
 
 init_defaults()
 
-# ---------- Sidebar ----------
 st.sidebar.title("Math 3 Project")
 st.sidebar.caption("Numerical Methods Solver")
 
@@ -183,7 +179,6 @@ def render_root_output(root, iterations, final_error, converged, message, rows, 
         st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
 
 
-# ---------- 1. Bisection ----------
 if method == "Bisection Method":
     st.title("Bisection Method")
     st.latex(r"x_r = \frac{x_l + x_u}{2}")
@@ -212,7 +207,6 @@ if method == "Bisection Method":
             st.error(str(e))
 
 
-# ---------- 2. Secant ----------
 elif method == "Secant Method":
     st.title("Secant Method")
     st.latex(r"x_{i+1} = x_i - \frac{f(x_i)(x_i - x_{i-1})}{f(x_i) - f(x_{i-1})}")
@@ -239,7 +233,6 @@ elif method == "Secant Method":
             st.error(str(e))
 
 
-# ---------- 3. Modified Secant ----------
 elif method == "Modified Secant Method":
     st.title("Modified Secant Method")
     st.latex(r"x_{i+1} = x_i - \frac{\delta x_i \, f(x_i)}{f(x_i + \delta x_i) - f(x_i)}")
@@ -267,7 +260,6 @@ elif method == "Modified Secant Method":
             st.error(str(e))
 
 
-# ---------- 4. Lagrange Interpolation ----------
 elif method == "Lagrange Interpolation":
     st.title("Lagrange Interpolation")
     st.latex(r"P(x) = \sum_{i=0}^{n-1} L_i(x)\, f(x_i), \quad L_i(x) = \prod_{j \neq i} \frac{x - x_j}{x_i - x_j}")
@@ -310,7 +302,6 @@ elif method == "Lagrange Interpolation":
             st.error(str(e))
 
 
-# ---------- 5. Linear Regression ----------
 elif method == "Linear Regression":
     st.title("Linear Regression (Least Squares)")
     st.latex(r"y = a_0 + a_1 x")
