@@ -285,7 +285,7 @@ elif method == "Lagrange Interpolation":
         try:
             x_pts = parse_points(x_text)
             y_pts = parse_points(y_text)
-            result = lagrange_interpolation(x_pts, y_pts, target_x, show_steps=False)
+            result = lagrange_interpolation(x_pts, y_pts, target_x)
             coeffs = get_polynomial_coeffs(x_pts, y_pts)
             rows, weights_sum = build_lagrange_table(x_pts, y_pts, target_x)
 
